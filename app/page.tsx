@@ -32,7 +32,7 @@ export default function Home(){
     if(active)setUserEmail(user.email??'Creator');
     const {data,error}=await supabase.from('projects').select('id,title,video_mode,aspect_ratio,status,updated_at').order('updated_at',{ascending:false}).limit(50);
     if(error)throw error;
-    if(active)setProjects((data??[]).map((p:any)=>({id:p.id,title:p.title,kind:`${modes.find(m=>m.id===p.video_mode)?.label??p.video_mode} · ${p.aspect_ratio}`,status:p.status,updated:new Date(p.updated_at).toLocaleDateString('id-ID'),color:'lavender'})));
+    if(active)setProjects((data??[]).map((p)=>({id:p.id,title:p.title,kind:`${modes.find(m=>m.id===p.video_mode)?.label??p.video_mode} · ${p.aspect_ratio}`,status:p.status,updated:new Date(p.updated_at).toLocaleDateString('id-ID'),color:'lavender'})));
    } catch(error) {
     if(active){setConfigured(false);setNotice(error instanceof Error?error.message:'Tidak dapat memuat proyek.');}
    } finally {if(active)setLoading(false);}
