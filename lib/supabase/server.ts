@@ -10,18 +10,20 @@ export async function createClient() {
     throw new Error("Supabase belum dikonfigurasi.");
   }
 
+  type CookieWrite = Parameters<typeof cookieStore.set>;
   return createServerClient(url, anonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
       },
-      setAll(cookiesToSet: Array<{ name: string; value: string; options: Parameters<typeof cookieStore.set>[2] }>) {
+      setAll(cookiesToSet: Array<{ name: string; value: string; options?: CookieWrite[2] }>) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
+            if (options) cookieStore.set(name, value, options);
+            else cookieStore.set(name, value);
           });
         } catch {
-          // Server Components cannot always mutate cookies. Middleware refreshes sessions.
+          // Server Components cannot always mutate cookies; middleware refreshes sessions.
         }
       },
     },
