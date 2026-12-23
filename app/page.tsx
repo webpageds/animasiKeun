@@ -53,6 +53,7 @@ export default function Home(){
   }catch(error){setNotice(error instanceof Error?error.message:'Gagal menyimpan proyek.');}
   finally{setSaving(false);}
  }
+  if (loading) return <main className="auth-shell"><div className="auth-card"><b>Memuat workspace AnimaSiKeun…</b></div></main>;
  return <main className="shell">
   <aside className="sidebar">
    <a className="brand" href="#home"><span className="brand-mark">a!</span><span>AnimaSiKeun<span className="brand-dot">!</span><small>AI CREATIVE STUDIO</small></span></a>
